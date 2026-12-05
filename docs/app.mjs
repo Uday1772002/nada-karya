@@ -175,8 +175,8 @@ function dashboard() {
   </section>
   ${welcome ? `<section class="metrics" aria-label="ಅರ್ಜಿಗಳ ಒಟ್ಟು ಸ್ಥಿತಿ">
     ${metric('inbox', 'blue', pending.length, 'ಬಾಕಿ ಅರ್ಜಿಗಳು', 'ಎಲ್ಲ ಪರಿಶೀಲನಾ ಹಂತಗಳು', 'queue')}
-    ${metric('alert', 'red', overdue, 'ಗಡುವು ಮೀರಿದೆ', 'ತಕ್ಷಣ ಗಮನಿಸಿ', 'queue', 'urgent')}
-    ${metric('clock', 'amber', soon, 'ಗಡುವು ಹತ್ತಿರ', 'ಇಂದು ಅಥವಾ ಮುಂದಿನ 2 ದಿನಗಳಲ್ಲಿ', 'queue', 'urgent')}
+    ${metric('alert', 'red', overdue, 'ಗಡುವು ಮೀರಿದೆ', 'ತಕ್ಷಣ ಗಮನಿಸಿ', 'queue', 'overdue')}
+    ${metric('clock', 'amber', soon, 'ಗಡುವು ಹತ್ತಿರ', 'ಇಂದು ಅಥವಾ ಮುಂದಿನ 2 ದಿನಗಳಲ್ಲಿ', 'queue', 'soon')}
     ${metric('history', 'green', closed, 'ಬಾಕಿಯಿಲ್ಲದ ಅರ್ಜಿಗಳು', 'ನಿರ್ಧಾರವಾದ ಮತ್ತು ಹಿಂತಿರುಗಿಸಿದ ಅರ್ಜಿಗಳು', 'closed')}
   </section>` : ''}
   <section class="panel queue-panel">
