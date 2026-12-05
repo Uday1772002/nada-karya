@@ -6,6 +6,7 @@ const types = new Map([
   ['style.css', 'text/css; charset=utf-8'],
   ['mark.svg', 'image/svg+xml'],
   ['app.mjs', 'text/javascript; charset=utf-8'],
+  ['i18n.mjs', 'text/javascript; charset=utf-8'],
   ['workflow.mjs', 'text/javascript; charset=utf-8'],
   ['assistant.mjs', 'text/javascript; charset=utf-8'],
   ['icons.mjs', 'text/javascript; charset=utf-8'],

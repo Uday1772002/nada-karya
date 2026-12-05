@@ -64,3 +64,14 @@ test('assistant does not use field notes from a previous submission cycle', () =
   assert.ok(!result.items.some((item) => item.includes('₹1,20,000')));
   assert.ok(result.items.some((item) => item.includes(note.slice(0, -1))));
 });
+
+test('assistant distinguishes the source language from the display language', () => {
+  const record = find('field');
+  const englishNote = 'Visited the house. Checked the annual income of ₹96,000 against a salary statement.';
+  assert.equal(classify('Checked the annual income against a salary statement'), 'income');
+  const englishResult = assist(record, englishNote, docNames, 'en');
+  assert.ok(englishResult.items.some((item) => item.startsWith('Compare amounts') && item.includes('₹96,000')));
+  assert.ok(englishResult.items.some((item) => item.startsWith('Income') && item.includes('salary statement')));
+  const kannadaResult = assist(record, englishNote, docNames, 'kn');
+  assert.ok(kannadaResult.items.some((item) => item.startsWith('ಆದಾಯ') && item.includes('salary statement')));
+});

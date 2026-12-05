@@ -1,9 +1,11 @@
 # ನಾಡಕಾರ್ಯ · Nada Karya
 
-A Kannada-first workbench for Tumakuru revenue officers processing **income certificate** applications. The public demonstration uses ten fictional cases.
+A Kannada-first workbench with a full English interface for Tumakuru revenue officers processing **income certificate** applications. The public demonstration uses ten fictional cases.
 
 **Live demo** [Open Nada Karya](https://uday1772002.github.io/nada-karya/)  
 **Demo login** `officer` / `Demo@2026`
+
+Use the language selector at the top to switch between **ಕನ್ನಡ** and **English**. It remembers your choice in that browser. Officer notes and evidence excerpts retain the original wording.
 
 ## Problem
 
@@ -13,7 +15,7 @@ A Nadakacheri operator, a field officer, a caseworker and a signing officer may 
 
 | Step | Officer and action | Assistance |
 | --- | --- | --- |
-| **1. ದಾಖಲೆ ಪರಿಶೀಲನೆ** · Document check | The Nadakacheri operator checks the evidence list and forwards a complete file to field staff. | Shows unchecked items and drafts a Kannada request for missing evidence. |
+| **1. ದಾಖಲೆ ಪರಿಶೀಲನೆ** · Document check | The Nadakacheri operator checks the evidence list and forwards a complete file to field staff. | Shows unchecked items and drafts a request for missing evidence. |
 | **2. ಕ್ಷೇತ್ರ ಪರಿಶೀಲನೆ** · Field verification | The village administrative officer or revenue inspector records the visit, evidence and findings, then submits a report. | Labels clauses about the visit, address and income. Compares explicit ₹ amounts in the note with the annual amount on the application. |
 | **3. ಪ್ರಕರಣ ಪರಿಶೀಲನೆ** · Case review | The caseworker reconciles the report and evidence, then forwards a note for decision. | Extracts source lines from the current report, flags amount discrepancies and offers a draft comparison note when needed. |
 | **4. ಅಂತಿಮ ನಿರ್ಧಾರ** · Final decision | The deputy tahsildar records a reason and confirms approval or rejection. | Shows the field evidence, number discrepancies and caseworker note in one place. The assistant produces no eligibility score or recommendation. |
@@ -33,7 +35,7 @@ The district describes digital signing and subsequent certificate or endorsement
 
 - **Small deployment surface.** JavaScript modules and self-hosted Noto Sans Kannada on GitHub Pages, plus a dependency-free Node.js local server. The queue, current case and drafted note can be used from an already loaded page over an interrupted connection.
 - **Explicit state transitions.** A pure workflow function checks the active stage, notes and intake requirements before adding an event. The UI rechecks the stored version before saving and uses Web Locks where available to serialize writes across tabs. Tests exercise the state machine and assistant.
-- **Interpretable AI.** The browser trains a character-trigram multinomial Naive Bayes classifier from 18 short synthetic Kannada examples. It can abstain on sparse or ambiguous input and shows the officer the source clause. Exact checklist checks, ₹ extraction and editable drafts use deterministic code. The model uses no network or API key. Untested wording, similar concepts, Kannada dialects and unmarked or differently formatted amounts can reduce coverage. An amount difference is a prompt to check what each figure represents.
+- **Interpretable AI.** The browser trains a character-trigram multinomial Naive Bayes classifier from 18 short synthetic examples for each supported language. It can abstain on sparse or ambiguous input and shows the officer the source clause. Exact checklist checks, ₹ extraction and editable drafts use deterministic code. The model uses no network or API key. Untested wording, similar concepts, Kannada dialects and unmarked or differently formatted amounts can reduce coverage. An amount difference is a prompt to check what each figure represents.
 - **Demo identity and storage.** The login is a public browser-side gate. One account simulates all four desks. Records and notes persist in browser storage and each browser profile has its own copy. The timeline is a demo activity log. A multi-user pilot would need identity tied to officer roles, a server-owned database and immutable audit events, evidence access controls, retention rules and district approval. The public version is for synthetic data.
 
 ## Measuring impact

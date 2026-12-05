@@ -12,3 +12,54 @@
 @media(max-width:1050px){.shell{grid-template-columns:205px minmax(0,1fr)}.content{padding:22px}.topbar{padding-inline:22px}.metric{padding:11px}.queue-tools .search{flex:none}}
 @media(max-width:825px){.shell{display:block}.sidebar{height:auto;padding:10px 15px;display:grid;grid-template-columns:1fr auto;align-items:center}.sidebar .brand{padding:0}.sidebar .brand img{width:33px;height:33px}.sidebar .brand strong{font-size:1rem}.sidebar .brand span,.office{display:none}.sidebar nav{padding-top:6px;border-top:0;grid-row:2;grid-column:1/-1;display:flex;gap:5px}.sidebar nav button{min-height:38px;font-size:.81rem;gap:6px;padding:4px 7px}.sidebar nav button .icon{width:15px}.side-bottom{margin:0}.logout{min-height:34px;font-size:.8rem;padding:3px 6px}.topbar{height:49px;padding-inline:15px}.content{padding:15px}.hero{padding:17px;min-height:140px}.metrics{margin:13px 0;gap:9px}.detail-grid{grid-template-columns:minmax(0,1fr)}.detail-main,.detail-aside{display:contents}}
 @media(max-width:550px){.login-shell{display:block}.login-intro{min-height:0;gap:19px;padding:20px}.login-copy h1{font-size:1.8rem}.login-copy p{font-size:.89rem}.login-pane{padding:14px}.login-form{padding:17px}.login-foot{font-size:.76rem}.user-name{display:none}.top-user{gap:6px}.top-context{font-size:.82rem}.hero{flex-direction:column;align-items:flex-start;gap:9px}.hero-date{padding:4px 6px;font-size:.76rem}.hero p{font-size:.88rem}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-icon{width:35px;height:35px}.metric-label{font-size:.875rem}.metric-caption{font-size:.75rem}.panel-head,.queue-tools,.panel-foot{padding-inline:12px}.panel-head h2{font-size:1rem}.panel-head .button{font-size:.76rem;padding-inline:6px}.search{width:100%}.search input{width:100%}.queue-panel table{display:block}.queue-panel thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.queue-panel tbody{display:block}.queue-panel tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto 38px;grid-template-areas:"person place next" "status due next";gap:4px 6px;padding:8px 10px;border-block-start:1px solid var(--border)}.queue-panel td,.queue-panel tr>:first-child,.queue-panel tr>:last-child{border:0;padding:1px 0;font-size:.78rem}.queue-panel td:nth-child(1){grid-area:person}.queue-panel td:nth-child(2){grid-area:place}.queue-panel td:nth-child(3){grid-area:status}.queue-panel td:nth-child(4){grid-area:due}.queue-panel td:nth-child(5){grid-area:next;align-self:center}.chip{font-size:.74rem;padding:3px 6px}.record-link{font-size:.88rem;min-height:29px}.record-head,.detail-panel{padding:13px}.record-head{gap:12px;grid-template-columns:1fr}.record-deadline{flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap}.stepper{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:10px}.stepper li{font-size:.79rem}}
+
+.language-picker {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  color: #214b83;
+}
+.language-picker select {
+  appearance: none;
+  background: #fff;
+  border: 1px solid #bacbdf;
+  border-radius: 8px;
+  color: inherit;
+  cursor: pointer;
+  min-height: 42px;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 750;
+  padding: 7px 28px 7px 11px;
+}
+.language-picker select:focus-visible {
+  outline: 3px solid #4885d3;
+  outline-offset: 2px;
+}
+.language-picker .icon {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.login-pane {
+  position: relative;
+  padding-top: 76px;
+}
+.login-pane .language-picker {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+}
+@media (max-width: 550px) {
+  .top-user .demo-badge, .top-user .avatar { display: none; }
+  .login-shell { position: relative; }
+  .login-intro .brand { padding-right: 96px; }
+  .login-pane { position: static; padding-top: 14px; }
+  .login-pane .language-picker { top: 20px; right: 15px; z-index: 2; }
+}
+@media (max-width: 380px) {
+  .sidebar nav { flex-wrap: wrap; }
+  .sidebar nav button { font-size: .78rem; gap: 4px; padding-inline: 5px; }
+}
