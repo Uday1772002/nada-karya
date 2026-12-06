@@ -34,7 +34,7 @@ The district describes digital signing and subsequent certificate or endorsement
 ## Technical decisions
 
 - **Small deployment surface.** The React interface uses Vite and self-hosted Noto Sans Kannada. GitHub Pages serves the static production build. The demo needs no backend or API key. The queue, current case and drafted note can be used from an already loaded page over an interrupted connection.
-- **Explicit state transitions.** A pure workflow function checks the active stage, notes and intake requirements before adding an event. The UI rechecks the stored version before saving and uses Web Locks where available to serialize writes across tabs. Tests exercise the state machine and assistant.
+- **Explicit state transitions.** A pure workflow function checks the active stage, notes and intake requirements before adding an event. The UI rechecks the stored version before saving and uses Web Locks where available to serialize writes across tabs.
 - **Interpretable AI.** The browser trains a character-trigram multinomial Naive Bayes classifier from 18 short synthetic examples for each supported language. It can abstain on sparse or ambiguous input and shows the officer the source clause. Exact checklist checks, ₹ extraction and editable drafts use deterministic code. The model uses no network or API key. Untested wording, similar concepts, Kannada dialects and unmarked or differently formatted amounts can reduce coverage. An amount difference is a prompt to check what each figure represents.
 - **Demo identity and storage.** The login is a public browser-side gate. One account simulates all four desks. Records and notes persist in browser storage and each browser profile has its own copy. The timeline is a demo activity log. A multi-user pilot would need identity tied to officer roles, a server-owned database and immutable audit events, evidence access controls, retention rules and district approval. The public version is for synthetic data.
 
@@ -63,11 +63,11 @@ npm ci
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) and use the demo credentials above. Run `npm test` for the workflow and assistant checks. Use a fresh browser profile or clear local site data to restore the sample cases.
+Open [http://localhost:5173](http://localhost:5173) and use the demo credentials above. Use a fresh browser profile or clear local site data to restore the sample cases.
 
 ## Code and deployment
 
 - `src/main.jsx` mounts React and holds navigation, session, records and language state.
 - `src/components/` contains the sign-in, workspace, dashboard, case detail and timeline. React keeps drafts and checklist choices in place when the language changes.
-- `src/storage.mjs` reads and writes the existing browser storage keys. `src/workflow.mjs` validates state transitions, and `src/assistant.mjs` contains the bilingual classifier and assistance rules.
+- `src/storage.js` reads and writes the existing browser storage keys. `src/workflow.js` validates state transitions, and `src/assistant.js` contains the bilingual classifier and assistance rules.
 - `npm run build` builds `dist/`. Run `npm run preview` to check the production bundle locally. The root of the `gh-pages` branch serves the contents of `dist/` at the live URL. Relative asset paths support the GitHub Pages repository subpath.

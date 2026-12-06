@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { romanized } from '../i18n.mjs';
-import { active, daysLeft, officeDay, outcomes, phases, rank, stageIds } from '../workflow.mjs';
+import { romanized } from '../i18n.js';
+import { active, daysLeft, officeDay, outcomes, phases, rank, stageIds } from '../workflow.js';
 import { Icon } from './Icon.jsx';
 import { Status, DueLabel } from './CaseStatus.jsx';
 import { useLocale } from './locale.jsx';

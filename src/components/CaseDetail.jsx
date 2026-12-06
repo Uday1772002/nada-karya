@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { assist } from '../assistant.mjs';
-import { readDraft, writeDraft, saveAction } from '../storage.mjs';
-import { active, change, docNames, phases, stageIds } from '../workflow.mjs';
+import { assist } from '../assistant.js';
+import { readDraft, writeDraft, saveAction } from '../storage.js';
+import { active, change, docNames, phases, stageIds } from '../workflow.js';
 import { Icon } from './Icon.jsx';
 import { Status, DueLabel } from './CaseStatus.jsx';
 import { useLocale } from './locale.jsx';

@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
-import { romanized, translate } from '../i18n.mjs';
-import { phases, outcomes } from '../workflow.mjs';
+import { romanized, translate } from '../i18n.js';
+import { phases, outcomes } from '../workflow.js';
 import { Icon } from './Icon.jsx';
 
 export const Locale = createContext(null);

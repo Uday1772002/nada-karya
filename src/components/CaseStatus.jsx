@@ -1,4 +1,4 @@
-import { active, daysLeft } from '../workflow.mjs';
+import { active, daysLeft } from '../workflow.js';
 import { useLocale } from './locale.jsx';
 
 export function Status({ status }) {

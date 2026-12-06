@@ -1,4 +1,4 @@
-import { change, seed } from './workflow.mjs';
+import { change, seed } from './workflow.js';
 
 const recordsKey = 'nada-karya-records-v1';
 const sessionKey = 'nada-karya-demo';

@@ -1,4 +1,4 @@
-import { translate } from './i18n.mjs';
+import { translate } from './i18n.js';
 
 // A small, auditable training set of synthetic field-note clauses.
 const examples = {

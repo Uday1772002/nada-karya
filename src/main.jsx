@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { translate } from './i18n.mjs';
-import { clearSession, hasSession, readLanguage, readRecords, startSession, writeLanguage } from './storage.mjs';
+import { translate } from './i18n.js';
+import { clearSession, hasSession, readLanguage, readRecords, startSession, writeLanguage } from './storage.js';
 import { CaseDetail } from './components/CaseDetail.jsx';
 import { Dashboard } from './components/Dashboard.jsx';
 import { SignIn, Workspace } from './components/Layout.jsx';
