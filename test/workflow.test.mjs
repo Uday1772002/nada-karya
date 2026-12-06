@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { change, daysLeft, docNames, officeDay, rank, seed } from '../docs/workflow.mjs';
-import { assist, classify } from '../docs/assistant.mjs';
+import { change, daysLeft, docNames, officeDay, rank, seed } from '../src/workflow.mjs';
+import { assist, classify } from '../src/assistant.mjs';
 
 const now = new Date('2026-12-05T02:30:00Z');
 const find = (status) => seed(now).find((record) => record.status === status);
